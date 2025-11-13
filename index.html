@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Painel — Controle Financeiro Autônomo</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+
+  <!-- Firebase (compat) -->
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+
+  <!-- Config Firebase (já presente em seus arquivos) -->
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyBXCMMXEM-e_BNftJNcm6XeEGZ7KYPUiAY",
+      authDomain: "controle-financeiro-b7880.firebaseapp.com",
+      databaseURL: "https://controle-financeiro-b7880-default-rtdb.firebaseio.com",
+      projectId: "controle-financeiro-b7880",
+      storageBucket: "controle-financeiro-b7880.firebasestorage.app",
+      messagingSenderId: "149823899793",
+      appId: "1:149823899793:web:0fcdcd8ece6748697e9730"
+    };
+    const app = firebase.initializeApp(firebaseConfig);
+    window.db = app.database();
+  </script>
+
+  <!-- Core + Dashboard (JS separados) -->
+  <script src="js/core.js" defer></script>
+  <script src="js/dashboard.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <div class="nav-tabs">
+      <a href="index.html"><button class="tab-button active">🏠 Painel</button></a>
+      <a href="entradas.html"><button class="tab-button">➡️ Entradas</button></a>
+      <a href="despesas.html"><button class="tab-button">⬅️ Despesas</button></a>
+      <a href="fixos.html"><button class="tab-button">📌 Fixos/Dívidas</button></a>
+      <a href="cartoes.html"><button class="tab-button">💳 Fatura Cartões</button></a>
+      <a href="cartoes_specs.html"><button class="tab-button">📑 Specs Cartões</button></a>
+      <a href="investimentos.html"><button class="tab-button">📈 Investimentos</button></a>
+      <a href="pendencias.html"><button class="tab-button">📝 Pendências</button></a>
+    </div>
+
+    <div id="month-selector">
+      <button onclick="changeMonth(-1)" class="submit-btn">◀ Mês Anterior</button>
+      <span id="current-month-display" style="color:var(--cor-destaque); margin:0 12px;">Carregando...</span>
+      <button onclick="changeMonth(1)" class="submit-btn">Próximo Mês ▶</button>
+    </div>
+
+    <h2>📈 Resumo Financeiro (<span id="current-month-log-display"></span>)</h2>
+
+    <div class="card-grid">
+      <div class="card" id="total-entradas">
+        <h4>Total de Entradas</h4>
+        <p class="card-value value">R$ 0,00</p>
+      </div>
+      <div class="card" id="total-despesas">
+        <h4>Total de Despesas (Diluídas)</h4>
+        <p class="card-value value">R$ 0,00</p>
+        <p class="small">* Só inclui fixas marcadas como <strong>PAGAS</strong>.</p>
+      </div>
+      <div class="card" id="lucro-liquido">
+        <h4>Lucro Líquido</h4>
+        <p class="card-value value">R$ 0,00</p>
+      </div>
+      <div class="card" id="saldo-caixa">
+        <h4>Saldo Final em Caixa (PIX/Dinheiro)</h4>
+        <p class="card-value value">R$ 0,00</p>
+      </div>
+
+      <div class="card" id="monthly-goal-card" style="grid-column: span 2;">
+        <h4>🎯 Meta de Entrada Mensal: <span id="goal-display">R$ 0,00</span></h4>
+        <button onclick="editMonthlyGoal()" class="submit-btn">Editar Meta</button>
+        <div class="goal-progress">
+          <div id="goal-progress-bar" class="progress-bar" style="width:0%">0%</div>
+        </div>
+        <p style="font-size:12px;">Falta: <span id="goal-remaining">R$ 0,00</span></p>
+      </div>
+    </div>
+
+    <div style="margin-top:12px;">
+      <h3>Detalhamento de Despesas (Geral)</h3>
+      <div class="card-item"><span>Despesas Variáveis</span><span id="var-exp-value" style="font-weight:bold;color:var(--cor-erro)">R$ 0,00</span></div>
+      <div class="card-item"><span>Despesas Fixas e Dívidas (Total Projetado)</span><span id="fix-exp-value" style="font-weight:bold;color:var(--cor-erro)">R$ 0,00</span></div>
+    </div>
+
+    <div style="display:flex; gap:10px; margin-top:12px;">
+      <button id="export-csv-btn" class="submit-btn">Exportar CSV</button>
+      <button id="export-pdf-btn" class="submit-btn">Exportar PDF</button>
+    </div>
+
+    <div style="display:flex; gap:12px; margin-top:12px; flex-direction:column;">
+      <div class="card" style="min-height:260px;">
+        <h4>Gráfico — Receitas vs Despesas</h4>
+        <div style="height:200px;"><canvas id="chart-donut"></canvas></div>
+      </div>
+
+      <div class="card" style="min-height:260px;">
+        <h4>Gastos por Categoria</h4>
+        <div style="height:220px"><canvas id="chart-bar"></canvas></div>
+      </div>
+
+      <div class="card" id="monthly-summary-table">
+        <h4>Resumo Financeiro Mensal</h4>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

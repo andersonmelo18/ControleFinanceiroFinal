@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cartões — Controle Financeiro</title>
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyBXCMMXEM-e_BNftJNcm6XeEGZ7KYPUiAY",
+      authDomain: "controle-financeiro-b7880.firebaseapp.com",
+      databaseURL: "https://controle-financeiro-b7880-default-rtdb.firebaseio.com",
+      projectId: "controle-financeiro-b7880",
+      storageBucket: "controle-financeiro-b7880.firebasestorage.app",
+      messagingSenderId: "149823899793",
+      appId: "1:149823899793:web:0fcdcd8ece6748697e9730"
+    };
+    const app = firebase.initializeApp(firebaseConfig);
+    window.db = app.database();
+  </script>
+
+  <script src="js/core.js" defer></script>
+  <script src="js/cartoes.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <div class="nav-tabs">
+      <a href="index.html"><button class="tab-button">🏠 Painel</button></a>
+      <a href="entradas.html"><button class="tab-button">➡️ Entradas</button></a>
+      <a href="despesas.html"><button class="tab-button">⬅️ Despesas</button></a>
+      <a href="fixos.html"><button class="tab-button">📌 Fixos/Dívidas</button></a>
+      <a href="cartoes.html"><button class="tab-button active">💳 Fatura Cartões</button></a>
+      <a href="cartoes_specs.html"><button class="tab-button">📑 Specs Cartões</button></a>
+      <a href="investimentos.html"><button class="tab-button">📈 Investimentos</button></a>
+      <a href="pendencias.html"><button class="tab-button">📝 Pendências</button></a>
+    </div>
+
+    <div id="month-selector">
+      <button onclick="changeMonth(-1)" class="submit-btn">◀</button>
+      <span id="current-month-display">Carregando...</span>
+      <button onclick="changeMonth(1)" class="submit-btn">▶</button>
+    </div>
+
+    <div id="cards-tab" style="margin-top:12px;">
+      <h2>💳 Faturas dos Cartões</h2>
+
+      <div class="card-control-section">
+        <div id="card-list"></div>
+        <div style="margin-top:10px;">
+          <label for="total-cash-input">Saldo Inicial em Caixa (Dinheiro/PIX)</label>
+          <input id="total-cash-input" type="number" step="0.01" class="card-input">
+          <button class="submit-btn" onclick="saveCardInitialBalances()">Salvar Saldos</button>
+        </div>
+        <h4>Total Faturas: <span id="total-faturas-display">R$ 0,00</span></h4>
+      </div>
+
+      <div class="log-table-container" style="margin-top:12px;">
+        <h3>Resumo / Controle</h3>
+        <table class="log-table">
+          <thead>
+            <tr><th>Cartão</th><th>Saldo Inicial</th><th>Gastos Mês (Projetados)</th><th>Fatura Atual</th></tr>
+          </thead>
+          <tbody id="card-summary"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,312 @@
+/* ==============================
+   STYLE.CSS — Tema Preto + Azul + Laranja
+   ============================== */
+
+:root {
+  --cor-fundo: #121212;
+  --cor-card: #1e1e1e;
+  --cor-primaria: #2196f3; /* Azul */
+  --cor-destaque: #ff9800; /* Laranja */
+  --cor-texto: #e0e0e0;
+  --cor-sucesso: #4caf50;
+  --cor-erro: #f44336;
+  --borda-suave: #333;
+  --radius: 10px;
+  --sombra: 0 4px 8px rgba(0, 0, 0, 0.25);
+}
+
+/* =======================
+   Reset / Base
+   ======================= */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* =======================
+   Navegação Superior
+   ======================= */
+.nav-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  background: var(--cor-card);
+  border-bottom: 2px solid var(--cor-primaria);
+  padding: 6px;
+  margin: -16px -16px 16px -16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.tab-button {
+  flex-shrink: 0;
+  background: #2a2a2a;
+  color: var(--cor-texto);
+  border: none;
+  padding: 8px 14px;
+  margin: 2px;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.tab-button:hover {
+  background: #333;
+}
+.tab-button.active {
+  background: var(--cor-primaria);
+  color: #fff;
+  font-weight: bold;
+}
+
+/* =======================
+   Títulos e Textos
+   ======================= */
+h2, h3, h4 {
+  margin: 8px 0;
+  color: var(--cor-primaria);
+  font-weight: 600;
+}
+h2 {
+  font-size: 1.4rem;
+}
+h3 {
+  font-size: 1.1rem;
+}
+h4 {
+  font-size: 1rem;
+  color: var(--cor-destaque);
+}
+
+/* =======================
+   Botões
+   ======================= */
+button, .submit-btn {
+  background: var(--cor-destaque);
+  color: #121212;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+  box-shadow: 0 3px var(--cor-primaria);
+}
+button:hover, .submit-btn:hover {
+  background: #ffb74d;
+}
+button:active, .submit-btn:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* =======================
+   Formulários
+   ======================= */
+form {
+  background: var(--cor-card);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: var(--sombra);
+  margin-bottom: 16px;
+}
+.form-group {
+  margin-bottom: 12px;
+}
+label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 4px;
+  color: var(--cor-texto);
+}
+input, select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid var(--borda-suave);
+  background: #2a2a2a;
+  color: var(--cor-texto);
+  font-size: 15px;
+}
+
+/* =======================
+   Cards / Resumos
+   ======================= */
+.card-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.card {
+  flex: 1 1 220px;
+  background: var(--cor-card);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: var(--sombra);
+}
+.card-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid #2c2c2c;
+}
+.card-item:last-child {
+  border-bottom: none;
+}
+.total-item {
+  color: var(--cor-destaque);
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin-top: 6px;
+}
+
+/* =======================
+   Tabelas / Logs
+   ======================= */
+.log-table-container {
+  overflow-x: auto;
+  margin-top: 12px;
+}
+.log-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.log-table th, .log-table td {
+  padding: 8px;
+  text-align: left;
+  border-bottom: 1px solid #333;
+}
+.log-table th {
+  background: var(--cor-primaria);
+  color: white;
+  position: sticky;
+  top: 0;
+  font-weight: 600;
+}
+.log-table tr:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+.log-table td button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+.remove-btn {
+  color: var(--cor-erro);
+}
+.action-btn {
+  color: var(--cor-primaria);
+  font-weight: bold;
+  margin-left: 6px;
+}
+
+/* =======================
+   Seção de Cartões
+   ======================= */
+.card-control-section {
+  background: var(--cor-card);
+  border-radius: var(--radius);
+  padding: 12px;
+  margin-top: 14px;
+  box-shadow: var(--sombra);
+}
+.card-control {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #2c2c2c;
+  padding: 8px 0;
+}
+.card-control:last-child {
+  border: none;
+}
+.card-input {
+  width: 100px;
+  padding: 6px;
+  background: #333;
+  border: 1px solid #444;
+  color: var(--cor-texto);
+  border-radius: 4px;
+  text-align: right;
+}
+
+/* =======================
+   Seletor de Mês
+   ======================= */
+#month-selector {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--cor-card);
+  border-radius: 8px;
+  padding: 8px;
+  margin: 14px 0;
+}
+#month-selector button {
+  background: var(--cor-primaria);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+}
+#current-month-display {
+  color: var(--cor-destaque);
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin: 0 12px;
+}
+
+/* =======================
+   Status / Indicadores
+   ======================= */
+.status-paid {
+  color: var(--cor-sucesso);
+  font-weight: bold;
+}
+.status-pending {
+  color: var(--cor-erro);
+  font-weight: bold;
+}
+.paid-row {
+  opacity: 0.6;
+}
+
+/* =======================
+   Responsividade
+   ======================= */
+@media (max-width: 650px) {
+  .card-group {
+    flex-direction: column;
+  }
+  .tab-button {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+  .card-input {
+    width: 80px;
+  }
+  .log-table th, .log-table td {
+    padding: 6px;
+  }
+  #current-month-display {
+    min-width: 120px;
+  }
+}

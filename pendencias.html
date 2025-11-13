@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pendências — Controle Financeiro</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyBXCMMXEM-e_BNftJNcm6XeEGZ7KYPUiAY",
+      authDomain: "controle-financeiro-b7880.firebaseapp.com",
+      databaseURL: "https://controle-financeiro-b7880-default-rtdb.firebaseio.com",
+      projectId: "controle-financeiro-b7880",
+      storageBucket: "controle-financeiro-b7880.firebasestorage.app",
+      messagingSenderId: "149823899793",
+      appId: "1:149823899793:web:0fcdcd8ece6748697e9730"
+    };
+    const app = firebase.initializeApp(firebaseConfig);
+    window.db = app.database();
+  </script>
+
+  <script src="js/core.js" defer></script>
+  <script src="js/pendencias.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <div class="nav-tabs">
+      <a href="index.html"><button class="tab-button">🏠 Painel</button></a>
+      <a href="entradas.html"><button class="tab-button">➡️ Entradas</button></a>
+      <a href="despesas.html"><button class="tab-button">⬅️ Despesas</button></a>
+      <a href="fixos.html"><button class="tab-button">📌 Fixos/Dívidas</button></a>
+      <a href="cartoes.html"><button class="tab-button">💳 Fatura Cartões</button></a>
+      <a href="cartoes_specs.html"><button class="tab-button">📑 Specs Cartões</button></a>
+      <a href="investimentos.html"><button class="tab-button">📈 Investimentos</button></a>
+      <a href="pendencias.html"><button class="tab-button active">📝 Pendências</button></a>
+    </div>
+
+    <div id="month-selector">
+      <button onclick="changeMonth(-1)" class="submit-btn">◀</button>
+      <span id="current-month-display">Carregando...</span>
+      <button onclick="changeMonth(1)" class="submit-btn">▶</button>
+    </div>
+
+    <div id="pending-tab" style="margin-top:12px;">
+      <h2>📝 Controle de Pendências (PIX / Em aberto / A receber)</h2>
+
+      <form id="pending-form">
+        <div class="form-group">
+          <label for="pending-date">Data</label>
+          <input type="date" id="pending-date" required>
+        </div>
+
+        <div class="form-group">
+          <label for="pending-description">Descrição</label>
+          <input type="text" id="pending-description" required>
+        </div>
+
+        <div class="form-group">
+          <label for="pending-type">Tipo</label>
+          <select id="pending-type" required>
+            <option value="A receber">💰 A receber</option>
+            <option value="A pagar">📤 A pagar</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="pending-value">Valor (R$)</label>
+          <input type="number" id="pending-value" step="0.01" required>
+        </div>
+
+        <div class="form-group">
+          <label for="pending-status">Status</label>
+          <select id="pending-status" required>
+            <option value="Em aberto">🔴 Em aberto</option>
+            <option value="Pago">🟢 Pago / Recebido</option>
+          </select>
+        </div>
+
+        <button type="submit" class="submit-btn">Adicionar Pendência</button>
+      </form>
+
+      <div class="log-table-container">
+        <h3>Lista de Pendências (<span id="current-month-log-display"></span>)</h3>
+        <table class="log-table">
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Descrição</th>
+              <th>Tipo</th>
+              <th>Valor</th>
+              <th>Status</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <tbody id="pending-log-body"></tbody>
+        </table>
+      </div>
+
+      <div style="margin-top:20px;" class="summary">
+        <div class="card">
+          <h4>Total a Pagar</h4>
+          <p id="total-a-pagar" class="card-value" style="color:#d9534f">R$ 0,00</p>
+        </div>
+        <div class="card">
+          <h4>Total a Receber</h4>
+          <p id="total-a-receber" class="card-value" style="color:#5cb85c">R$ 0,00</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
